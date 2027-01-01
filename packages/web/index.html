@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TableLoom — Starter Scaffold</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">TL</span>
+      <div>
+        <h1 class="brand-title">TableLoom</h1>
+        <p class="brand-subtitle">Local-first relational database &amp; formula workbench (starter scaffold)</p>
+      </div>
+    </div>
+    <span id="health-pill" class="pill pill-neutral">Checking server...</span>
+  </header>
+
+  <main class="container">
+    <section class="banner">
+      <strong>Pre-approval starter scaffold.</strong>
+      Only domain types, planned interfaces, a zero-dependency Node.js server, and a synthetic fixture are present.
+      Core engine milestones (WAL storage, formula DAG, virtual grid, views, undo/redo, and CRDT sync) begin after approval.
+    </section>
+
+    <section class="roadmap-grid" aria-label="Planned subsystems">
+      <article class="card">
+        <span class="card-tag">Milestones 2–4</span>
+        <h2>Dynamic Schema &amp; WAL Storage</h2>
+        <p>Runtime table/column evolution backed by an append-only operation log, CRC checksums, snapshots, and crash recovery.</p>
+      </article>
+      <article class="card">
+        <span class="card-tag">Milestones 5–9</span>
+        <h2>Links, Rollups &amp; Formula DAG</h2>
+        <p>Safe AST formula parser (no <code>eval</code>), cross-table lookups/rollups, incremental recomputation, and cycle detection.</p>
+      </article>
+      <article class="card">
+        <span class="card-tag">Milestones 10–12</span>
+        <h2>Query Engine, Views &amp; Undo/Redo</h2>
+        <p>Fast filter/sort/search over 100k+ rows, virtualized Grid/Kanban/Calendar views, and schema + cell undo/redo.</p>
+      </article>
+      <article class="card">
+        <span class="card-tag">Milestones 13–15</span>
+        <h2>Offline-First CRDT Sync</h2>
+        <p>Logical clocks and field-level conflict-free merging so disconnected browser tabs converge with zero lost edits.</p>
+      </article>
+    </section>
+
+    <section class="workspace-section">
+      <div class="section-header">
+        <div>
+          <h2 id="workspace-name">Sample Synthetic Workspace</h2>
+          <p id="workspace-desc" class="muted">Loading fixture from /api/fixtures/sample...</p>
+        </div>
+        <span class="chip">Synthetic data only</span>
+      </div>
+      <div id="tables-root" class="tables-grid"></div>
+    </section>
+  </main>
+
+  <script type="module" src="./main.js"></script>
+</body>
+</html>

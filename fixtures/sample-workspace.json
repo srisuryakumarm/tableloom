@@ -1,0 +1,144 @@
+{
+  "schemaVersion": 1,
+  "id": "ws-sample-tracker",
+  "name": "Team Task Tracker (Synthetic Sample)",
+  "description": "Fictional workspace fixture illustrating linked tables, rollups, and formulas planned for TableLoom.",
+  "tables": [
+    {
+      "id": "tbl-projects",
+      "name": "Projects",
+      "primaryColumnId": "col-proj-name",
+      "columns": [
+        { "id": "col-proj-name", "name": "Name", "type": "text" },
+        { "id": "col-proj-budget-hrs", "name": "Budget Hours", "type": "number" },
+        {
+          "id": "col-proj-tasks",
+          "name": "Tasks",
+          "type": "link",
+          "link": { "targetTableId": "tbl-tasks", "allowMultiple": true, "reverseColumnId": "col-task-project" }
+        },
+        {
+          "id": "col-proj-logged",
+          "name": "Logged Hours",
+          "type": "rollup",
+          "rollup": { "linkColumnId": "col-proj-tasks", "targetColumnId": "col-task-hours", "aggregation": "sum" }
+        },
+        {
+          "id": "col-proj-status",
+          "name": "Budget Status",
+          "type": "formula",
+          "formula": { "expression": "IF({Logged Hours} > {Budget Hours}, \"Over\", \"On Track\")" }
+        }
+      ],
+      "views": [
+        { "id": "view-proj-grid", "name": "All Projects", "kind": "grid", "filters": [], "sorts": [] }
+      ],
+      "rows": [
+        {
+          "id": "proj-1",
+          "updatedAtLamport": 1,
+          "cells": {
+            "col-proj-name": "Website Refresh",
+            "col-proj-budget-hrs": 24,
+            "col-proj-tasks": ["task-1", "task-2"]
+          }
+        },
+        {
+          "id": "proj-2",
+          "updatedAtLamport": 2,
+          "cells": {
+            "col-proj-name": "Inventory Import",
+            "col-proj-budget-hrs": 16,
+            "col-proj-tasks": ["task-3"]
+          }
+        }
+      ]
+    },
+    {
+      "id": "tbl-tasks",
+      "name": "Tasks",
+      "primaryColumnId": "col-task-title",
+      "columns": [
+        { "id": "col-task-title", "name": "Title", "type": "text" },
+        {
+          "id": "col-task-status",
+          "name": "Status",
+          "type": "select",
+          "options": ["To Do", "In Progress", "Done"]
+        },
+        { "id": "col-task-hours", "name": "Hours", "type": "number" },
+        { "id": "col-task-due", "name": "Due Date", "type": "date" },
+        {
+          "id": "col-task-project",
+          "name": "Project",
+          "type": "link",
+          "link": { "targetTableId": "tbl-projects", "allowMultiple": false, "reverseColumnId": "col-proj-tasks" }
+        },
+        {
+          "id": "col-task-owner",
+          "name": "Owner",
+          "type": "link",
+          "link": { "targetTableId": "tbl-members", "allowMultiple": false }
+        }
+      ],
+      "views": [
+        { "id": "view-task-grid", "name": "All Tasks", "kind": "grid", "filters": [], "sorts": [] },
+        { "id": "view-task-kanban", "name": "Board", "kind": "kanban", "groupByColumnId": "col-task-status", "filters": [], "sorts": [] }
+      ],
+      "rows": [
+        {
+          "id": "task-1",
+          "updatedAtLamport": 3,
+          "cells": {
+            "col-task-title": "Design header layout",
+            "col-task-status": "Done",
+            "col-task-hours": 6,
+            "col-task-due": "2027-02-01",
+            "col-task-project": ["proj-1"],
+            "col-task-owner": ["mem-1"]
+          }
+        },
+        {
+          "id": "task-2",
+          "updatedAtLamport": 4,
+          "cells": {
+            "col-task-title": "Wire navigation links",
+            "col-task-status": "In Progress",
+            "col-task-hours": 9,
+            "col-task-due": "2027-02-05",
+            "col-task-project": ["proj-1"],
+            "col-task-owner": ["mem-2"]
+          }
+        },
+        {
+          "id": "task-3",
+          "updatedAtLamport": 5,
+          "cells": {
+            "col-task-title": "Validate CSV column mapping",
+            "col-task-status": "To Do",
+            "col-task-hours": 18,
+            "col-task-due": "2027-02-10",
+            "col-task-project": ["proj-2"],
+            "col-task-owner": ["mem-1"]
+          }
+        }
+      ]
+    },
+    {
+      "id": "tbl-members",
+      "name": "Team Members",
+      "primaryColumnId": "col-mem-name",
+      "columns": [
+        { "id": "col-mem-name", "name": "Name", "type": "text" },
+        { "id": "col-mem-role", "name": "Role", "type": "select", "options": ["Builder", "Reviewer"] }
+      ],
+      "views": [
+        { "id": "view-mem-grid", "name": "Roster", "kind": "grid", "filters": [], "sorts": [] }
+      ],
+      "rows": [
+        { "id": "mem-1", "updatedAtLamport": 6, "cells": { "col-mem-name": "Alex Sample", "col-mem-role": "Builder" } },
+        { "id": "mem-2", "updatedAtLamport": 7, "cells": { "col-mem-name": "Sam Example", "col-mem-role": "Reviewer" } }
+      ]
+    }
+  ]
+}

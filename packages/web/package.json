@@ -1,0 +1,9 @@
+{
+  "name": "@tableloom/web",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "tsc -p tsconfig.json && node -e \"const fs=require('node:fs'); fs.mkdirSync('dist',{recursive:true}); fs.copyFileSync('index.html','dist/index.html'); fs.copyFileSync('src/styles.css','dist/styles.css');\""
+  }
+}

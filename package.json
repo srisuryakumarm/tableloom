@@ -1,0 +1,27 @@
+{
+  "name": "tableloom",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Local-first relational no-code database, formula graph engine, and collaborative multi-view workbench (starter scaffold).",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "workspaces": [
+    "packages/core",
+    "packages/server",
+    "packages/web"
+  ],
+  "scripts": {
+    "typecheck": "npm run build --workspace=@tableloom/core && tsc -p packages/server/tsconfig.json --noEmit && npm run build --workspace=@tableloom/server && tsc -p packages/web/tsconfig.json --noEmit && tsc -p tests/tsconfig.json --noEmit",
+    "build": "npm run build --workspace=@tableloom/core && npm run build --workspace=@tableloom/server && npm run build --workspace=@tableloom/web && tsc -p tests/tsconfig.json",
+    "start": "node packages/server/dist/index.js",
+    "test": "npm run build && node --test tests/dist/smoke.test.js",
+    "clean": "node -e \"const fs=require('node:fs'); for (const p of ['packages/core/dist','packages/server/dist','packages/web/dist','tests/dist']) fs.rmSync(p,{recursive:true,force:true});\""
+  },
+  "devDependencies": {
+    "@types/node": "22.20.8",
+    "typescript": "5.9.3"
+  }
+}
